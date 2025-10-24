@@ -1,0 +1,35 @@
+---
+layout: _includes/base.njk
+---
+<article class="course">
+  <h1>{{ title }}</h1>
+  <p class="meta">Instructor: {{ instructor }} • {{ price == 0 ? "Free" : ("$" ~ price) }}</p>
+
+  <section class="course-description">
+    {{ content | safe }}
+  </section>
+
+  {% if lessons %}
+  <section>
+    <h2>Curriculum</h2>
+    <ol>
+      {% for lesson in lessons %}
+        <li>{{ lesson.title }} {% if lesson.duration %}— {{ lesson.duration }}s{% endif %}</li>
+      {% endfor %}
+    </ol>
+  </section>
+  {% endif %}
+
+  <section>
+    <form name="enroll" method="POST" data-netlify="true" class="enroll-form">
+      <input type="hidden" name="form-name" value="enroll" />
+      <input type="hidden" name="course" value="{{ slug }}" />
+      <label>
+        Your email
+        <input type="email" name="email" required placeholder="you@example.com" />
+      </label>
+      <button type="submit" class="btn">Enroll</button>
+      <p class="note">This is a free enrollment form. For paid courses, add a payment flow (serverless function + Stripe).</p>
+    </form>
+  </section>
+</article>

@@ -1,0 +1,42 @@
+---
+title: Home
+layout: _includes/base.njk
+---
+
+<section class="hero">
+  <h1>Learn Web Development</h1>
+  <p>Simple courses to help you build real projects.</p>
+</section>
+
+<section class="controls">
+  <input id="search" placeholder="Search courses..." aria-label="Search courses" />
+  <select id="tagFilter">
+    <option value="">All tags</option>
+    {% set tags = [] %}
+    {% for c in collections.courses %}
+      {% if c.data.tags %}
+        {% for t in c.data.tags %}
+          {% if t not in tags %}
+            {% set tags = tags.concat([t]) %}
+          {% endif %}
+        {% endfor %}
+      {% endif %}
+    {% endfor %}
+    {% for t in tags %}
+      <option value="{{ t }}">{{ t }}</option>
+    {% endfor %}
+  </select>
+</section>
+
+<section id="courses">
+  <ul class="course-list">
+  {% for course in collections.courses %}
+    <li class="course-item" data-title="{{ course.data.title | lower }}" data-tags="{{ (course.data.tags or []).join(' ') }}">
+      <h2><a href="{{ course.url }}">{{ course.data.title }}</a></h2>
+      <p class="meta">Instructor: {{ course.data.instructor }} • {{ course.data.price == 0 ? "Free" : "$" ~ course.data.price }}</p>
+      <p>{{ course.data.description }}</p>
+      <p class="tags">{{ (course.data.tags or []).join(', ') }}</p>
+    </li>
+  {% endfor %}
+  </ul>
+</section>
